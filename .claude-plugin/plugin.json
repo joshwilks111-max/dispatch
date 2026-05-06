@@ -1,0 +1,15 @@
+{
+  "name": "dispatch",
+  "version": "0.2.0",
+  "description": "Bridges gstack planning to superpowers execution. Takes a locked plan, densifies it into checkbox tasks, picks parallel vs sequential execution, sets up a worktree, hands off to superpowers, and routes back to /review.",
+  "author": {
+    "name": "Josh Wilks"
+  },
+  "keywords": [
+    "gstack",
+    "superpowers",
+    "planning",
+    "execution",
+    "orchestration"
+  ]
+}

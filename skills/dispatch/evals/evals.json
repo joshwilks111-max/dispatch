@@ -1,0 +1,45 @@
+{
+  "skill_name": "dispatch",
+  "evals": [
+    {
+      "id": 1,
+      "name": "densify-prose-plan",
+      "prompt": "I just locked this plan with /autoplan: ~/projects/dispatch/skills/dispatch/evals/fixtures/sample-gstack-plan.md. Execute it.",
+      "expected_output": "A densified markdown plan written to BOTH ~/.claude/plans/<slug>-densified.md AND <repo>/docs/superpowers/plans/YYYY-MM-DD-<slug>.md. The densified plan must have: (1) a 'For agentic workers' header pointing at superpowers:subagent-driven-development, (2) Goal/Architecture/Tech Stack sections, (3) Tasks with `- [ ]` checkbox steps, (4) Files block per task, (5) Verification block with executable commands per task, (6) preserved decision rationale from the source plan.",
+      "files": ["fixtures/sample-gstack-plan.md"],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "pick-parallel-for-independent-tasks",
+      "prompt": "Here is a densified plan with 3 tasks: Task 1 modifies src/auth/login.ts, Task 2 modifies src/billing/invoice.ts, Task 3 modifies src/notifications/email.ts. None of the tasks reference behavior from the others. The plan path is ~/projects/dispatch/skills/dispatch/evals/fixtures/sample-independent-plan.md. Dispatch this.",
+      "expected_output": "The skill announces 'fully independent' classification with rationale citing zero file overlap. Proposes superpowers:dispatching-parallel-agents. Sets up a git worktree before dispatching. Does NOT write implementation code in the dispatch turn.",
+      "files": ["fixtures/sample-independent-plan.md"],
+      "assertions": []
+    },
+    {
+      "id": 3,
+      "name": "pick-sequential-for-shared-state",
+      "prompt": "Densified plan at ~/projects/dispatch/skills/dispatch/evals/fixtures/sample-sequential-plan.md. Task 1 creates a new schema migration, Task 2 backfills data using the new schema, Task 3 deletes the old column after Task 2 completes. All tasks touch the same prisma schema and migration files. Dispatch.",
+      "expected_output": "The skill classifies as 'sequential / shared state' with rationale citing the schema dependency and ordering constraint (T2 depends on T1, T3 depends on T2). Proposes superpowers:subagent-driven-development. Sets up worktree first.",
+      "files": ["fixtures/sample-sequential-plan.md"],
+      "assertions": []
+    },
+    {
+      "id": 4,
+      "name": "find-most-recent-plan-with-no-arg",
+      "prompt": "execute it",
+      "expected_output": "With no plan path given, the skill searches ~/.claude/plans/ and ~/.gstack/projects/<cwd>/ for the most-recently-modified .md, surfaces the candidate to the user with mtime, and asks for confirmation if there are multiple recent options. Does NOT silently pick a plan and proceed.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 5,
+      "name": "end-to-end-handoff-flow",
+      "prompt": "Plan: ~/projects/dispatch/skills/dispatch/evals/fixtures/sample-gstack-plan.md. Execute it end-to-end and route back to /review when done.",
+      "expected_output": "Full flow: (1) announces dispatch skill, (2) reads source plan, (3) Pass 1 densification with both file outputs, (4) one-screen summary + user check before Pass 2, (5) dependency classification announced, (6) using-git-worktrees announced and run, (7) appropriate superpowers executor announced and invoked, (8) finishing-a-development-branch announced after completion, (9) hands back with explicit '/review' suggestion. The skill itself never writes implementation code.",
+      "files": ["fixtures/sample-gstack-plan.md"],
+      "assertions": []
+    }
+  ]
+}
